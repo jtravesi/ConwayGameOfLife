@@ -1,6 +1,7 @@
 #pragma once
 
 #include <vector>
+#include <random>
 #include <SFML/Graphics.hpp>
 
 class Board
@@ -19,6 +20,9 @@ public:
     // board are ignored.
     void setCellAt(const sf::Vector2f& point, bool alive);
     int countAliveCells() const;
+    void clear();
+    // Brings each cell to life or kills it at random, half and half
+    void randomize(std::mt19937& random);
 
     // Getters
     const std::vector < std::vector < bool > >& getLifeCells() const { return m_liveCells; }

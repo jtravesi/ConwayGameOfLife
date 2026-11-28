@@ -51,6 +51,16 @@ void Application::handleEvent(const sf::Event& event)
         {
             step();
         }
+        else if (key->code == sf::Keyboard::Key::C)
+        {
+            m_board->clear();
+            m_generation = 0;
+        }
+        else if (key->code == sf::Keyboard::Key::R)
+        {
+            m_board->randomize(m_random);
+            m_generation = 0;
+        }
     }
     else if (const auto* press = event.getIf<sf::Event::MouseButtonPressed>())
     {

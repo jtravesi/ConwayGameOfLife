@@ -35,6 +35,7 @@ private:
 
 private:
     std::unique_ptr<Board> m_board{};
+    std::mt19937 m_random{ std::random_device{}() };
 
     bool m_running{ false };  // Paused until Space is pressed
     float m_timer{ 0.0f };

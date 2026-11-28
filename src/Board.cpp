@@ -97,36 +97,21 @@ Board::Board(const sf::Vector2f& pos,
     m_border.setOutlineThickness(s_borderSize);
     m_border.setOutlineColor(sf::Color(120, 120, 120));
 
+    for (int i = 0; i < width; ++i)
+    {
+        for (int j = 0; j < height; ++j)
+        {
+            m_cells[i][j] = Cell(
+                { pos.x + i * cellSize, pos.y + j * cellSize }, cellSize, false
+            );
+        }
+    }
+
     if (randomGenerated)
     {
-        std::random_device rd;
-        std::mt19937 random(rd());
-        std::uniform_int_distribution<int> randomizer(0, 1);
-
-        for (int i = 0; i < width; ++i)
-        {
-            for (int j = 0; j < height; ++j)
-            {
-                const int val = randomizer(random);
-                m_cells[i][j] = Cell(
-                    { pos.x + i * cellSize, pos.y + j * cellSize }, cellSize, val
-                );
-            }
-        }
+        std::mt19937 random(std::random_device{}());
+        randomize(random);
     }
-    else
-    {
-        for (int i = 0; i < width; ++i)
-        {
-            for (int j = 0; j < height; ++j)
-            {
-                m_cells[i][j] = Cell(
-                    { pos.x + i * cellSize, pos.y + j * cellSize }, cellSize, false
-                );
-            }
-        }
-    }
-
 }
 
 void Board::render(sf::RenderTarget& target)
@@ -204,6 +189,36 @@ void Board::copyState()
         for (int j = 0; j < m_height; ++j)
         {
             m_liveCells[i][j] = m_cells[i][j].isAlive();
+        }
+    }
+}
+
+void Board::clear()
+{
+    for (auto& column : m_cells)
+    {
+        for (auto& cell : column)
+        {
+            cell.kill();
+        }
+    }
+}
+
+void Board::randomize(std::mt19937& random)
+{
+    std::bernoulli_distribution alive(0.5);
+    for (auto& column : m_cells)
+    {
+        for (auto& cell : column)
+        {
+            if (alive(random))
+            {
+                cell.revive();
+            }
+            else
+            {
+                cell.kill();
+            }
         }
     }
 }
