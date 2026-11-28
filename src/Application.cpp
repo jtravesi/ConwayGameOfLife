@@ -62,6 +62,19 @@ void Application::handleEvent(const sf::Event& event)
             m_generation = 0;
         }
     }
+    else if (const auto* text = event.getIf<sf::Event::TextEntered>())
+    {
+        // Read + and - as typed characters, so they work on any keyboard
+        // layout and on the numeric keypad.
+        if (text->unicode == '+')
+        {
+            changeSpeed(1);
+        }
+        else if (text->unicode == '-')
+        {
+            changeSpeed(-1);
+        }
+    }
     else if (const auto* press = event.getIf<sf::Event::MouseButtonPressed>())
     {
         if (press->button == sf::Mouse::Button::Left)
@@ -150,6 +163,37 @@ void Application::step()
 {
     m_board->update();
     ++m_generation;
+}
+
+void Application::changeSpeed(int direction)
+{
+    // Start from the current speed, which settings.ini may have set to a
+    // value that isn't in the list.
+    const float speed = 1.0f / m_settings.timeStep;
+    constexpr float tolerance = 0.01f;
+
+    if (direction > 0)
+    {
+        for (float s : s_speeds)
+        {
+            if (s > speed + tolerance)
+            {
+                m_settings.timeStep = 1.0f / s;
+                return;
+            }
+        }
+    }
+    else
+    {
+        for (auto it = s_speeds.rbegin(); it != s_speeds.rend(); ++it)
+        {
+            if (*it < speed - tolerance)
+            {
+                m_settings.timeStep = 1.0f / *it;
+                return;
+            }
+        }
+    }
 }
 
 void Application::paint(const sf::Vector2i& point)

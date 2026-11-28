@@ -1,5 +1,6 @@
 #pragma once
 
+#include <array>
 #include <memory>
 #include "Board.h"
 
@@ -30,6 +31,8 @@ public:
 private:
     void loadSettings();
     void step();  // Advances one generation
+    // Moves to the next speed up (direction 1) or down (-1)
+    void changeSpeed(int direction);
     void paint(const sf::Vector2i& point);
 
 
@@ -40,6 +43,8 @@ private:
     bool m_running{ false };  // Paused until Space is pressed
     float m_timer{ 0.0f };
     int m_generation{ 0 };
+    // Speeds that + and - step through, in generations per second
+    static constexpr std::array<float, 7> s_speeds{ 1.0f, 2.0f, 5.0f, 10.0f, 20.0f, 30.0f, 60.0f };
 
     int m_screenWidth{};
     int m_screenHeight{};
