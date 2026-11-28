@@ -181,12 +181,14 @@ void Board::updateInput(const sf::Vector2i& mousePos)
 
 int Board::countAliveCells() const
 {
+    // Count the cells themselves: m_liveCells is the previous generation,
+    // kept while computing the next one.
     int n = 0;
-    for (auto lCells : m_liveCells)
+    for (const auto& column : m_cells)
     {
-        for (auto lc : lCells)
+        for (const auto& cell : column)
         {
-            if (lc)
+            if (cell.isAlive())
             {
                 n++;
             }

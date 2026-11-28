@@ -72,12 +72,13 @@ void Application::update()
             ++m_generation;
             m_timer = 0.0f;
         }
-
-        m_infoText.setString(
-            "Generation: " + std::to_string(m_generation) +
-            "\n\nPopulation: " + std::to_string(m_board->countAliveCells())
-        );
     }
+
+    // Also before starting, so the count follows the cells being drawn.
+    m_infoText.setString(
+        "Generation: " + std::to_string(m_generation) +
+        "\n\nPopulation: " + std::to_string(m_board->countAliveCells())
+    );
 }
 
 void Application::render()
