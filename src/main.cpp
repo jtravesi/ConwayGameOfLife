@@ -6,6 +6,7 @@ int main()
 
     sf::RenderWindow window(sf::VideoMode(app.windowSize()), "Conway's Game of Life",
                             sf::Style::Titlebar | sf::Style::Close);
+    window.setFramerateLimit(60);
     sf::Clock clock;
 
     while (window.isOpen())
