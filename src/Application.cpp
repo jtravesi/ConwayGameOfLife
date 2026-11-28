@@ -1,5 +1,6 @@
 #include "Application.h"
 #include "Resources.h"
+#include <algorithm>
 #include <fstream>
 #include <iostream>
 
@@ -101,13 +102,16 @@ void Application::update(float dt)
 {
     if (m_running)
     {
+        // Carry the time left over to the next step instead of dropping it,
+        // or the speed would depend on the frame rate. A few steps at most
+        // per frame, so a long pause doesn't fast-forward.
         m_timer += dt;
-
-        if (m_timer >= m_settings.timeStep)
+        for (int steps = 0; m_timer >= m_settings.timeStep && steps < s_maxStepsPerFrame; ++steps)
         {
             step();
-            m_timer = 0.0f;
+            m_timer -= m_settings.timeStep;
         }
+        m_timer = std::min(m_timer, m_settings.timeStep);
     }
 
     // Also while paused, so the count follows the cells being drawn.
