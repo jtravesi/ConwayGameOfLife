@@ -31,7 +31,6 @@ private:
 private:
 	std::unique_ptr<sf::RenderWindow> m_window{};
 	std::unique_ptr<Board> m_board{};
-	sf::Event m_event{};
 	sf::Clock m_dtClock{};
 
 	bool m_running{ true };
@@ -45,7 +44,7 @@ private:
 	Settings m_settings{};
 	
 	sf::Font m_font{};
-	sf::Text m_infoText{};
+	sf::Text m_infoText{ m_font };
 	
 	
 };

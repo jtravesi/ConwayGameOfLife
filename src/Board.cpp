@@ -157,7 +157,7 @@ void Board::update()
 void Board::updateInput(const sf::Vector2i& mousePos)
 {
 	const sf::FloatRect boardBounds = sf::FloatRect(
-		25.0f, 25.0f,  m_width * m_cellSize, m_height * m_cellSize
+		{ 25.0f, 25.0f }, { m_width * m_cellSize, m_height * m_cellSize }
 	);
 	const sf::Vector2i gridPos = sf::Vector2i(
 		static_cast<int>((mousePos.x - m_pos.x)/ m_cellSize), 
@@ -166,12 +166,12 @@ void Board::updateInput(const sf::Vector2i& mousePos)
 
 	if (boardBounds.contains(static_cast<sf::Vector2f>(mousePos)))
 	{
-		if (sf::Mouse::isButtonPressed(sf::Mouse::Left))
+		if (sf::Mouse::isButtonPressed(sf::Mouse::Button::Left))
 		{
 			m_cells[gridPos.x][gridPos.y].revive();
 		}
 
-		if (sf::Mouse::isButtonPressed(sf::Mouse::Right))
+		if (sf::Mouse::isButtonPressed(sf::Mouse::Button::Right))
 		{
 			m_cells[gridPos.x][gridPos.y].kill();
 		}

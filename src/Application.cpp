@@ -8,7 +8,7 @@ Application::Application()
     loadSettings();
 
     // Load font
-    if (!m_font.loadFromFile("Fonts/Roboto-Light.ttf"))
+    if (!m_font.openFromFile("Fonts/Roboto-Light.ttf"))
     {
         sf::err() << "Failed to load font";
     }
@@ -25,23 +25,22 @@ Application::Application()
     m_screenWidth = int(offsetX + 200.0f);
     m_screenHeight = int(m_settings.cellSize * m_settings.boardHeight + 50.0f);
     m_window = std::make_unique< sf::RenderWindow>(
-        sf::VideoMode(m_screenWidth, m_screenHeight), 
+        sf::VideoMode({ static_cast<unsigned int>(m_screenWidth), static_cast<unsigned int>(m_screenHeight) }), 
         "Conway's Game of Life", sf::Style::Titlebar | sf::Style::Close
     );
 
     // Simple UI
-    m_infoText.setFont(m_font);
     m_infoText.setCharacterSize(20);
     m_infoText.setFillColor(sf::Color::White);
-    m_infoText.setPosition(offsetX + 10.0f, 50.0f);
+    m_infoText.setPosition({ offsetX + 10.0f, 50.0f });
     m_infoText.setString("Generation: 0\n\nPopulation: 0");
 }
 
 void Application::updateEvents()
 {
-    while (m_window->pollEvent(m_event))
+    while (const std::optional event = m_window->pollEvent())
     {
-        if (m_event.type == sf::Event::Closed)
+        if (event->is<sf::Event::Closed>())
             m_running = false;
     }
 }
@@ -51,7 +50,7 @@ void Application::update()
     const float dt = m_dtClock.restart().asSeconds();
     const sf::Vector2i mousePos = sf::Mouse::getPosition(*m_window);
 
-    if (sf::Keyboard::isKeyPressed(sf::Keyboard::Enter))
+    if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::Enter))
     {
         m_start = true;
     }
