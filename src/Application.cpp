@@ -3,20 +3,16 @@
 #include <algorithm>
 #include <cmath>
 #include <fstream>
-#include <iostream>
 
 Application::Application()
 {
-    // Load settings
     loadSettings();
 
-    // Load font
     if (!m_font.openFromFile(ResourcePath("Fonts/Roboto-Light.ttf")))
     {
-        sf::err() << "Failed to load font";
+        sf::err() << "Could not load the font\n";
     }
 
-    // Create board
     m_board = std::make_unique<Board>(
         sf::Vector2f(25.0f, 25.0f),
         m_settings.cellSize, m_settings.boardWidth, m_settings.boardHeight,
@@ -28,7 +24,7 @@ Application::Application()
     m_screenWidth = int(offsetX + 240.0f);
     m_screenHeight = int(m_settings.cellSize * m_settings.boardHeight + 50.0f);
 
-    // Simple UI
+    // Side panel
     m_infoText.setCharacterSize(20);
     m_infoText.setFillColor(sf::Color::White);
     m_infoText.setPosition({ offsetX + 10.0f, 50.0f });
@@ -150,7 +146,7 @@ void Application::loadSettings()
 
     if (!in)
     {
-        sf::err() << "Failed to load settings.ini";
+        sf::err() << "Could not load settings.ini, using the default settings\n";
     }
     else
     {

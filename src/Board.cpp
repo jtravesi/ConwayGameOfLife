@@ -41,7 +41,7 @@ int Board::Cell::countAliveNeighbors(const Board& board) const
             {
                 if (i >= 0 && i < boardWidth && j >= 0 && j < boardHeight)
                 {
-                    if (board.m_liveCells[i][j] == true)
+                    if (board.m_liveCells[i][j])
                     {
                         n++;
                     }
@@ -87,10 +87,9 @@ Board::Board(const sf::Vector2f& pos,
     m_cellSize{ cellSize },
     m_width{ width },
     m_height{ height },
-    m_cells{ width, std::vector<Cell>(height, Cell()) },
-    m_liveCells{ width, std::vector<bool>(height, false) }
+    m_cells(static_cast<std::size_t>(width), std::vector<Cell>(static_cast<std::size_t>(height))),
+    m_liveCells(static_cast<std::size_t>(width), std::vector<bool>(static_cast<std::size_t>(height), false))
 {
-
     m_border.setPosition(pos);
     m_border.setSize(sf::Vector2f(cellSize * width, cellSize * height));
     m_border.setFillColor(sf::Color::Transparent);

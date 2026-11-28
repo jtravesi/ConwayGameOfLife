@@ -7,9 +7,7 @@
 class Board
 {
 public:
-    // Constructors
-    Board() = default;
-
+    // Constructor
     Board(const sf::Vector2f& pos,
         float cellSize, int width, int height, bool randomGenerated);
 
@@ -25,10 +23,9 @@ public:
     void randomize(std::mt19937& random);
 
     // Getters
-    const std::vector < std::vector < bool > >& getLifeCells() const { return m_liveCells; }
-    const sf::Vector2f getPosition() const { return m_pos; }
-    const int getWidth() const { return m_width; }
-    const int getHeight() const { return m_height; }
+    sf::Vector2f getPosition() const { return m_pos; }
+    int getWidth() const { return m_width; }
+    int getHeight() const { return m_height; }
 
 private:
     void copyState();
@@ -53,9 +50,8 @@ private:
 
     private:
         sf::RectangleShape m_cell{};
-        bool m_isAlive{ false };
-
         float m_size{};
+        bool m_isAlive{ false };
     };
 
 private:
@@ -63,14 +59,15 @@ private:
     sf::RectangleShape m_border{};
 
     // Board
-    std::vector < std::vector< Cell> > m_cells{};
     sf::Vector2f m_pos{};
     float m_cellSize{};
     int m_width{};
     int m_height{};
+    std::vector<std::vector<Cell>> m_cells{};
 
-    // Logic
-    std::vector < std::vector<bool > > m_liveCells{};
+    // The previous generation, read while computing the next one so every
+    // cell changes at the same time
+    std::vector<std::vector<bool>> m_liveCells{};
 
     // Constants
     static constexpr float s_borderSize{ 2.0f };
