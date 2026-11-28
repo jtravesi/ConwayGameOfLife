@@ -1,4 +1,5 @@
 #include "Application.h"
+#include "Resources.h"
 #include <fstream>
 #include <iostream>
 
@@ -8,7 +9,7 @@ Application::Application()
     loadSettings();
 
     // Load font
-    if (!m_font.openFromFile("Fonts/Roboto-Light.ttf"))
+    if (!m_font.openFromFile(ResourcePath("Fonts/Roboto-Light.ttf")))
     {
         sf::err() << "Failed to load font";
     }
@@ -93,7 +94,7 @@ void Application::render()
 
 void Application::loadSettings()
 {
-    std::ifstream in("Config/settings.ini");
+    std::ifstream in(ResourcePath("settings.ini"));
 
     if (!in)
     {

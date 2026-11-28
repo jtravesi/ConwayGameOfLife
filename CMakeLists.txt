@@ -34,7 +34,8 @@ endif()
 add_executable(life
     src/main.cpp
     src/Application.cpp
-    src/Board.cpp)
+    src/Board.cpp
+    src/Resources.cpp)
 
 target_link_libraries(life PRIVATE SFML::Graphics)
 
@@ -50,12 +51,11 @@ if(WIN32)
     target_link_libraries(life PRIVATE SFML::Main)
 endif()
 
-# The program loads Config/ and Fonts/ from the working directory, so copy
-# them next to the executable to run it from the build directory.
+# Keep the program's resources next to the executable so it runs straight
+# from the build directory.
 add_custom_command(TARGET life POST_BUILD
     COMMAND ${CMAKE_COMMAND} -E copy_directory
-            ${CMAKE_SOURCE_DIR}/Config $<TARGET_FILE_DIR:life>/Config
-    COMMAND ${CMAKE_COMMAND} -E copy_directory
-            ${CMAKE_SOURCE_DIR}/Fonts $<TARGET_FILE_DIR:life>/Fonts)
+            ${CMAKE_SOURCE_DIR}/Resources $<TARGET_FILE_DIR:life>/Resources)
 
 install(TARGETS life RUNTIME DESTINATION .)
+install(DIRECTORY Resources DESTINATION .)
