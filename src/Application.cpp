@@ -1,6 +1,7 @@
 #include "Application.h"
 #include "Resources.h"
 #include <algorithm>
+#include <cmath>
 #include <fstream>
 #include <iostream>
 
@@ -24,14 +25,25 @@ Application::Application()
 
     // Window size: the board plus a side panel
     const float offsetX = m_settings.cellSize * m_settings.boardWidth + 50.0f;
-    m_screenWidth = int(offsetX + 200.0f);
+    m_screenWidth = int(offsetX + 240.0f);
     m_screenHeight = int(m_settings.cellSize * m_settings.boardHeight + 50.0f);
 
     // Simple UI
     m_infoText.setCharacterSize(20);
     m_infoText.setFillColor(sf::Color::White);
     m_infoText.setPosition({ offsetX + 10.0f, 50.0f });
-    m_infoText.setString("Generation: 0\n\nPopulation: 0");
+
+    // Controls, as a column of keys and a column of what they do
+    m_keysText.setCharacterSize(16);
+    m_keysText.setFillColor(sf::Color(170, 170, 170));
+    m_keysText.setLineSpacing(1.4f);
+    m_keysText.setPosition({ offsetX + 10.0f, 300.0f });
+    m_keysText.setString("Space\nN\nC\nR\n+  -\nLeft click\nRight click\nEsc");
+    m_actionsText.setCharacterSize(16);
+    m_actionsText.setFillColor(sf::Color(170, 170, 170));
+    m_actionsText.setLineSpacing(1.4f);
+    m_actionsText.setPosition({ offsetX + 100.0f, 300.0f });
+    m_actionsText.setString("Run / pause\nNext generation\nClear\nRandom\nSpeed\nDraw\nErase\nQuit");
 }
 
 sf::Vector2u Application::windowSize() const
@@ -115,9 +127,12 @@ void Application::update(float dt)
     }
 
     // Also while paused, so the count follows the cells being drawn.
+    const int speed = static_cast<int>(std::lround(1.0f / m_settings.timeStep));
     m_infoText.setString(
-        "Generation: " + std::to_string(m_generation) +
-        "\n\nPopulation: " + std::to_string(m_board->countAliveCells())
+        std::string(m_running ? "Running" : "Paused") +
+        "\n\nGeneration: " + std::to_string(m_generation) +
+        "\n\nPopulation: " + std::to_string(m_board->countAliveCells()) +
+        "\n\nSpeed: " + std::to_string(speed) + " / s"
     );
 }
 
@@ -125,6 +140,8 @@ void Application::render(sf::RenderTarget& target)
 {
     m_board->render(target);
     target.draw(m_infoText);
+    target.draw(m_keysText);
+    target.draw(m_actionsText);
 }
 
 void Application::loadSettings()

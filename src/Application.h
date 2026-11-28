@@ -59,6 +59,8 @@ private:
 
     sf::Font m_font{};
     sf::Text m_infoText{ m_font };
+    sf::Text m_keysText{ m_font };
+    sf::Text m_actionsText{ m_font };
 
 
 };
