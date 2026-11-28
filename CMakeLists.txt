@@ -67,3 +67,4 @@ add_custom_command(TARGET life POST_BUILD
 
 install(TARGETS life RUNTIME DESTINATION .)
 install(DIRECTORY Resources DESTINATION .)
+install(FILES LICENSE README.md DESTINATION .)
