@@ -29,6 +29,7 @@ public:
 
 private:
     void loadSettings();
+    void step();  // Advances one generation
     void paint(const sf::Vector2i& point);
 
 

@@ -47,6 +47,10 @@ void Application::handleEvent(const sf::Event& event)
             m_running = !m_running;
             m_timer = 0.0f;
         }
+        else if (key->code == sf::Keyboard::Key::N && !m_running)
+        {
+            step();
+        }
     }
     else if (const auto* press = event.getIf<sf::Event::MouseButtonPressed>())
     {
@@ -78,8 +82,7 @@ void Application::update(float dt)
 
         if (m_timer >= m_settings.timeStep)
         {
-            m_board->update();
-            ++m_generation;
+            step();
             m_timer = 0.0f;
         }
     }
@@ -131,6 +134,12 @@ void Application::loadSettings()
             }
         }
     }
+}
+
+void Application::step()
+{
+    m_board->update();
+    ++m_generation;
 }
 
 void Application::paint(const sf::Vector2i& point)
