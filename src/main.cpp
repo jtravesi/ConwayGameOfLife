@@ -12,7 +12,8 @@ int main()
     {
         while (const std::optional event = window.pollEvent())
         {
-            if (event->is<sf::Event::Closed>())
+            const auto* key = event->getIf<sf::Event::KeyPressed>();
+            if (event->is<sf::Event::Closed>() || (key && key->code == sf::Keyboard::Key::Escape))
             {
                 window.close();
             }
