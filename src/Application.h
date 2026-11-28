@@ -35,7 +35,7 @@ private:
 private:
     std::unique_ptr<Board> m_board{};
 
-    bool m_start{ false };
+    bool m_running{ false };  // Paused until Space is pressed
     float m_timer{ 0.0f };
     int m_generation{ 0 };
 

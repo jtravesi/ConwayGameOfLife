@@ -42,9 +42,10 @@ void Application::handleEvent(const sf::Event& event)
 {
     if (const auto* key = event.getIf<sf::Event::KeyPressed>())
     {
-        if (key->code == sf::Keyboard::Key::Enter)
+        if (key->code == sf::Keyboard::Key::Space)
         {
-            m_start = true;
+            m_running = !m_running;
+            m_timer = 0.0f;
         }
     }
     else if (const auto* press = event.getIf<sf::Event::MouseButtonPressed>())
@@ -71,7 +72,7 @@ void Application::handleEvent(const sf::Event& event)
 
 void Application::update(float dt)
 {
-    if (m_start)
+    if (m_running)
     {
         m_timer += dt;
 
@@ -83,7 +84,7 @@ void Application::update(float dt)
         }
     }
 
-    // Also before starting, so the count follows the cells being drawn.
+    // Also while paused, so the count follows the cells being drawn.
     m_infoText.setString(
         "Generation: " + std::to_string(m_generation) +
         "\n\nPopulation: " + std::to_string(m_board->countAliveCells())
@@ -134,8 +135,8 @@ void Application::loadSettings()
 
 void Application::paint(const sf::Vector2i& point)
 {
-    // Cells can be drawn before starting, unless the board started random.
-    if (m_paint == Paint::None || m_start || m_settings.randomGenerated)
+    // Cells can be drawn at any time, running or paused.
+    if (m_paint == Paint::None)
     {
         return;
     }
