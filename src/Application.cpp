@@ -21,14 +21,10 @@ Application::Application()
         m_settings.randomGenerated
     );
 
-    // Create window
+    // Window size: the board plus a side panel
     const float offsetX = m_settings.cellSize * m_settings.boardWidth + 50.0f;
     m_screenWidth = int(offsetX + 200.0f);
     m_screenHeight = int(m_settings.cellSize * m_settings.boardHeight + 50.0f);
-    m_window = std::make_unique< sf::RenderWindow>(
-        sf::VideoMode({ static_cast<unsigned int>(m_screenWidth), static_cast<unsigned int>(m_screenHeight) }),
-        "Conway's Game of Life", sf::Style::Titlebar | sf::Style::Close
-    );
 
     // Simple UI
     m_infoText.setCharacterSize(20);
@@ -37,33 +33,45 @@ Application::Application()
     m_infoText.setString("Generation: 0\n\nPopulation: 0");
 }
 
-void Application::updateEvents()
+sf::Vector2u Application::windowSize() const
 {
-    while (const std::optional event = m_window->pollEvent())
+    return { static_cast<unsigned int>(m_screenWidth), static_cast<unsigned int>(m_screenHeight) };
+}
+
+void Application::handleEvent(const sf::Event& event)
+{
+    if (const auto* key = event.getIf<sf::Event::KeyPressed>())
     {
-        if (event->is<sf::Event::Closed>())
-            m_running = false;
+        if (key->code == sf::Keyboard::Key::Enter)
+        {
+            m_start = true;
+        }
+    }
+    else if (const auto* press = event.getIf<sf::Event::MouseButtonPressed>())
+    {
+        if (press->button == sf::Mouse::Button::Left)
+        {
+            m_paint = Paint::Revive;
+        }
+        else if (press->button == sf::Mouse::Button::Right)
+        {
+            m_paint = Paint::Kill;
+        }
+        paint(press->position);
+    }
+    else if (event.is<sf::Event::MouseButtonReleased>())
+    {
+        m_paint = Paint::None;
+    }
+    else if (const auto* move = event.getIf<sf::Event::MouseMoved>())
+    {
+        paint(move->position);
     }
 }
 
-void Application::update()
+void Application::update(float dt)
 {
-    const float dt = m_dtClock.restart().asSeconds();
-    const sf::Vector2i mousePos = sf::Mouse::getPosition(*m_window);
-
-    if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::Enter))
-    {
-        m_start = true;
-    }
-
-    if (!m_start)
-    {
-        if (!m_settings.randomGenerated)
-        {
-            m_board->updateInput(mousePos);
-        }
-    }
-    else
+    if (m_start)
     {
         m_timer += dt;
 
@@ -82,14 +90,10 @@ void Application::update()
     );
 }
 
-void Application::render()
+void Application::render(sf::RenderTarget& target)
 {
-    m_window->clear();
-
-    m_board->render(*m_window);
-    m_window->draw(m_infoText);
-
-    m_window->display();
+    m_board->render(target);
+    target.draw(m_infoText);
 }
 
 void Application::loadSettings()
@@ -126,4 +130,15 @@ void Application::loadSettings()
             }
         }
     }
+}
+
+void Application::paint(const sf::Vector2i& point)
+{
+    // Cells can be drawn before starting, unless the board started random.
+    if (m_paint == Paint::None || m_start || m_settings.randomGenerated)
+    {
+        return;
+    }
+
+    m_board->setCellAt(sf::Vector2f(point), m_paint == Paint::Revive);
 }

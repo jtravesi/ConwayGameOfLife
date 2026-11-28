@@ -15,7 +15,9 @@ public:
     // Functions
     void render(sf::RenderTarget& target);
     void update();
-    void updateInput(const sf::Vector2i& mousePos);
+    // Brings the cell under point to life or kills it; points outside the
+    // board are ignored.
+    void setCellAt(const sf::Vector2f& point, bool alive);
     int countAliveCells() const;
 
     // Getters

@@ -20,28 +20,32 @@ public:
 public:
     Application();
 
-    void updateEvents();
-    void update();
-    void render();
+    // Size of the window the board and the side panel need
+    sf::Vector2u windowSize() const;
 
-    bool isRunning() const { return m_running; }
+    void handleEvent(const sf::Event& event);
+    void update(float dt);
+    void render(sf::RenderTarget& target);
 
 private:
     void loadSettings();
+    void paint(const sf::Vector2i& point);
 
 
 private:
-    std::unique_ptr<sf::RenderWindow> m_window{};
     std::unique_ptr<Board> m_board{};
-    sf::Clock m_dtClock{};
 
-    bool m_running{ true };
     bool m_start{ false };
     float m_timer{ 0.0f };
     int m_generation{ 0 };
 
     int m_screenWidth{};
     int m_screenHeight{};
+
+    // Mouse painting: the left button brings cells to life while held, the
+    // right one kills them.
+    enum class Paint { None, Revive, Kill };
+    Paint m_paint{ Paint::None };
 
     Settings m_settings{};
 

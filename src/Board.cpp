@@ -154,29 +154,29 @@ void Board::update()
     }
 }
 
-void Board::updateInput(const sf::Vector2i& mousePos)
+void Board::setCellAt(const sf::Vector2f& point, bool alive)
 {
     const sf::FloatRect boardBounds = sf::FloatRect(
-        { 25.0f, 25.0f }, { m_width * m_cellSize, m_height * m_cellSize }
+        m_pos, { m_width * m_cellSize, m_height * m_cellSize }
     );
-    const sf::Vector2i gridPos = sf::Vector2i(
-        static_cast<int>((mousePos.x - m_pos.x)/ m_cellSize),
-        static_cast<int>((mousePos.y - m_pos.y) / m_cellSize)
-    );
-
-    if (boardBounds.contains(static_cast<sf::Vector2f>(mousePos)))
+    if (!boardBounds.contains(point))
     {
-        if (sf::Mouse::isButtonPressed(sf::Mouse::Button::Left))
-        {
-            m_cells[gridPos.x][gridPos.y].revive();
-        }
-
-        if (sf::Mouse::isButtonPressed(sf::Mouse::Button::Right))
-        {
-            m_cells[gridPos.x][gridPos.y].kill();
-        }
+        return;
     }
 
+    const sf::Vector2i gridPos = sf::Vector2i(
+        static_cast<int>((point.x - m_pos.x) / m_cellSize),
+        static_cast<int>((point.y - m_pos.y) / m_cellSize)
+    );
+
+    if (alive)
+    {
+        m_cells[gridPos.x][gridPos.y].revive();
+    }
+    else
+    {
+        m_cells[gridPos.x][gridPos.y].kill();
+    }
 }
 
 int Board::countAliveCells() const
