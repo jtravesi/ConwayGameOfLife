@@ -6,13 +6,15 @@
 class Application
 {
 public:
+    // Read from Resources/settings.ini. These defaults are used for any
+    // value the file doesn't set.
     struct Settings
     {
-        float cellSize;
-        int boardWidth;
-        int boardHeight;
-        bool randomGenerated;
-        float timeStep;
+        float cellSize = 12.0f;
+        int boardWidth = 80;
+        int boardHeight = 60;
+        bool randomGenerated = false;
+        float timeStep = 0.1f;
     };
 
 public:
