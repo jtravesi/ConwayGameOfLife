@@ -22,7 +22,7 @@ public:
     const std::vector < std::vector < bool > >& getLifeCells() const { return m_liveCells; }
     const sf::Vector2f getPosition() const { return m_pos; }
     const int getWidth() const { return m_width; }
-    const int getHeight() const { return m_width; }
+    const int getHeight() const { return m_height; }
 
 private:
     void copyState();
