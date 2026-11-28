@@ -12,11 +12,11 @@ Application::Application()
     {
         sf::err() << "Failed to load font";
     }
-                                                                               
+
     // Create board
     m_board = std::make_unique<Board>(
-        sf::Vector2f(25.0f, 25.0f), 
-        m_settings.cellSize, m_settings.boardWidth, m_settings.boardHeight, 
+        sf::Vector2f(25.0f, 25.0f),
+        m_settings.cellSize, m_settings.boardWidth, m_settings.boardHeight,
         m_settings.randomGenerated
     );
 
@@ -25,7 +25,7 @@ Application::Application()
     m_screenWidth = int(offsetX + 200.0f);
     m_screenHeight = int(m_settings.cellSize * m_settings.boardHeight + 50.0f);
     m_window = std::make_unique< sf::RenderWindow>(
-        sf::VideoMode({ static_cast<unsigned int>(m_screenWidth), static_cast<unsigned int>(m_screenHeight) }), 
+        sf::VideoMode({ static_cast<unsigned int>(m_screenWidth), static_cast<unsigned int>(m_screenHeight) }),
         "Conway's Game of Life", sf::Style::Titlebar | sf::Style::Close
     );
 
@@ -74,7 +74,7 @@ void Application::update()
         }
 
         m_infoText.setString(
-            "Generation: " + std::to_string(m_generation) + 
+            "Generation: " + std::to_string(m_generation) +
             "\n\nPopulation: " + std::to_string(m_board->countAliveCells())
         );
     }
@@ -86,7 +86,7 @@ void Application::render()
 
     m_board->render(*m_window);
     m_window->draw(m_infoText);
-    
+
     m_window->display();
 }
 
